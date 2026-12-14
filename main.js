@@ -1,3 +1,10 @@
+// ── Old links to a role on the one-page site (jeffzeller.com/#espn) now open that role's page
+(function () {
+  var moved = { visa: '/visa', crypto: '/crypto', espn: '/espn', sony: '/sony-music', 'az-mgmt': '/at-night', apple: '/apple' };
+  var to = moved[location.hash.slice(1)];
+  if (to && (location.pathname === '/' || location.pathname === '/index.html')) location.replace(to);
+})();
+
 // ── Mobile nav toggle
   const navEl = document.querySelector('.nav');
   const navToggle = document.querySelector('.nav-toggle');
@@ -82,23 +89,19 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
 
 function toggleGiphy() {
-    const img = document.getElementById('giphy-img');
+    const v = document.getElementById('giphy-img');
     const hint = document.getElementById('giphy-hint');
-    const existing = document.getElementById('giphy-freeze');
-    if (!existing) {
-      const canvas = document.createElement('canvas');
-      canvas.id = 'giphy-freeze';
-      const w = img.naturalWidth || img.offsetWidth;
-      const h = img.naturalHeight || img.offsetHeight;
-      canvas.width = w; canvas.height = h;
-      canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;';
-      try {
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        img.parentNode.appendChild(canvas);
-        hint.textContent = 'click to play';
-      } catch(e) { /* cross-origin canvas blocked */ }
-    } else {
-      existing.remove();
-      hint.textContent = 'click to pause';
-    }
+    if (!v) return;
+    if (v.paused) { v.play(); hint.textContent = 'tap to pause'; }
+    else { v.pause(); hint.textContent = 'tap to play'; }
   }
+
+  // ── Press logos: the headline shows as a tooltip and is read out by screen readers
+  document.querySelectorAll('a.press-card').forEach(a => {
+    const h = a.querySelector('.press-headline');
+    const logo = a.querySelector('.press-pub-logo');
+    if (h) {
+      a.title = (logo && logo.alt ? logo.alt + ': ' : '') + h.textContent.trim();
+      a.setAttribute('aria-label', a.title);
+    }
+  });

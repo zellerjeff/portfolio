@@ -901,3 +901,84 @@
     .adidas-video-wrap video, .card-video-wrap video { cursor: pointer; }
     .adidas-photo-item { transition: transform 0.2s, box-shadow 0.2s; }
     .adidas-photo-item:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+
+    /* ═══ Phone-native polish (Dec 2026) ═════════════════════════════════ */
+
+    /* One portrait */
+    .hero-photo-single { display: block; max-width: 340px; justify-self: end; width: 100%; }
+    @media (max-width: 700px) { .hero-photo-single { max-width: 260px; justify-self: start; } }
+
+    /* Calmer labels: sentence case, no wide letter-spacing */
+    .hero-eyebrow, .section-label, .exp-co-label, .exp-co-location, .edu-location, .card-tag,
+    .achievements h4, .fun-facts h4, .spotify-embed-label, .press-list-heading, .press-pub,
+    .espn-sub-label, .cat-pill, .exp-year-badge, .exp-loc, .section-header-link, .explore-eyebrow {
+      text-transform: none; letter-spacing: 0;
+    }
+    .hero-eyebrow { font-size: 0.9rem; }
+    .cat-pill, .card-tag { font-size: 0.78rem; }
+
+    /* Only the hero fades in; everything else is simply there */
+    .fade-up { opacity: 1; transform: none; transition: none; }
+    #hero .fade-up { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.25,.46,.45,.94), transform .7s cubic-bezier(.25,.46,.45,.94); }
+    #hero .fade-up.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { #hero .fade-up { opacity: 1; transform: none; transition: none; } }
+
+    /* Press coverage: one compact row of outlet logos per project */
+    .press-list-heading { font-size: 0.95rem; color: var(--text-dim); border-bottom: 0; padding-bottom: 0; margin-bottom: 0.6rem; }
+    .press-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; grid-template-columns: none; }
+    a.press-card {
+      flex-direction: row; align-items: center; gap: 0.4rem;
+      height: 48px; padding: 0 0.9rem; border-radius: 999px;
+    }
+    a.press-card .press-pub-logo { height: 20px; max-width: 110px; margin: 0; }
+    a.press-card .press-headline {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    a.press-card .press-arrow { position: static; font-size: 0.75rem; }
+    a.press-card:hover { transform: none; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+
+    /* Home: featured work and the list of roles */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
+    @media (max-width: 900px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .feat-grid { grid-template-columns: 1fr; } }
+    .feat-card {
+      display: flex; flex-direction: column; background: var(--white); border-radius: var(--radius);
+      overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .feat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .feat-card:active { transform: scale(.98); }
+    .feat-img { display: block; aspect-ratio: 16/10; background: #0d1240; overflow: hidden; }
+    .feat-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .feat-body { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 1.1rem 1.2rem; }
+    .feat-org { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+    .feat-title { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+    .feat-desc { font-size: 0.92rem; color: var(--text-dim); line-height: 1.45; }
+
+    .role-list-heading { margin-top: 3rem; }
+    .role-list { list-style: none; margin: 1rem 0 0; padding: 0; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .role-list li + li { border-top: 1px solid var(--border); }
+    .role-row { display: flex; align-items: center; gap: 1rem; min-height: 64px; padding: 0.85rem 1.1rem; text-decoration: none; color: inherit; }
+    .role-row:hover { background: #fafafc; }
+    .role-years { width: 7.5rem; flex: none; font-size: 0.9rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+    .role-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .role-org { font-weight: 700; font-size: 1.05rem; }
+    .role-title { font-size: 0.92rem; color: var(--text-dim); line-height: 1.4; }
+    .role-go { font-size: 1.5rem; color: var(--text-faint); line-height: 1; }
+    @media (max-width: 560px) {
+      .role-row { flex-wrap: wrap; gap: 0.15rem 0.75rem; }
+      .role-years { width: auto; order: 2; flex-basis: 100%; padding-left: 0; font-size: 0.82rem; }
+      .role-main { order: 1; }
+      .role-go { order: 1; }
+    }
+
+    /* Role pages */
+    .role-page { padding-top: calc(var(--pad) + 4.5rem); }
+    .role-pager { background: var(--bg); padding: 1rem var(--pad) 3rem; }
+    .role-pager-inner { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: stretch; }
+    .role-pager a { text-decoration: none; color: var(--text); background: var(--white); border-radius: var(--radius-sm); box-shadow: var(--shadow); padding: 0.85rem 1.1rem; font-weight: 700; display: flex; flex-direction: column; justify-content: center; min-height: 56px; }
+    .role-pager a span { font-size: 0.8rem; font-weight: 500; color: var(--text-dim); }
+    .role-pager .role-next { margin-left: auto; text-align: right; }
+
+    /* Safe areas when opened from the Home Screen */
+    footer { padding-bottom: calc(env(safe-area-inset-bottom) + 1rem); }
